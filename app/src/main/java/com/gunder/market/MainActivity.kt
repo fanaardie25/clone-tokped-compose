@@ -3,6 +3,7 @@ package com.gunder.market
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -17,8 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.gunder.market.component.MainBottomCategory
+import com.gunder.market.component.MainCardCategory
 import com.gunder.market.component.MainTopBar
+import com.gunder.market.component.MainTopCategory
 import com.gunder.market.component.TopMenu
+import com.gunder.market.model.dummyListBanner
+import com.gunder.market.model.dummyListBottomCategory
+import com.gunder.market.model.dummyListTopCategory
 import com.gunder.market.model.dummyListTopMenu
 import com.gunder.market.ui.theme.MarketTheme
 
@@ -47,6 +54,9 @@ fun MarketApp(modifier: Modifier = Modifier) {
     ) {
         MainTopBar()
         MainTopMenu()
+        TopCategory()
+        CardCategory()
+        BottomCategory()
     }
 
 }
@@ -57,6 +67,62 @@ fun MainTopMenu(modifier: Modifier = Modifier) {
         items(dummyListTopMenu){
             TopMenu(listTopMenu = it)
         }
+    }
+}
+
+@Composable
+fun TopCategory(modifier: Modifier = Modifier) {
+    LazyRow(
+    ) {
+        items(dummyListTopCategory){
+            MainTopCategory(listTopCategory = it)
+        }
+    }
+}
+
+@Composable
+fun CardCategory(modifier: Modifier = Modifier) {
+    LazyRow(
+        modifier.padding(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp )
+    ) {
+        items(dummyListBanner){
+            MainCardCategory(listBanner = it)
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun CardCategoryPreview() {
+    MarketTheme {
+        CardCategory()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun TopCategoryPreview() {
+    MarketTheme {
+        TopCategory()
+    }
+}
+
+@Composable
+fun BottomCategory(modifier: Modifier = Modifier) {
+    LazyRow(
+    ) {
+        items(dummyListBottomCategory){
+            MainBottomCategory(listCategory = it)
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun BottomCategoryPreview() {
+    MarketTheme {
+        BottomCategory()
     }
 }
 
