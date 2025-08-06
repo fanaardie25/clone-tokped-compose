@@ -20,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.gunder.market.component.MainBottomCategory
 import com.gunder.market.component.MainCardCategory
+import com.gunder.market.component.MainImageCategory
 import com.gunder.market.component.MainTopBar
 import com.gunder.market.component.MainTopCategory
 import com.gunder.market.component.TopMenu
@@ -57,6 +58,7 @@ fun MarketApp(modifier: Modifier = Modifier) {
         TopCategory()
         CardCategory()
         BottomCategory()
+        MainImageCategory()
     }
 
 }
@@ -91,6 +93,8 @@ fun CardCategory(modifier: Modifier = Modifier) {
         }
     }
 }
+
+
 
 @Preview
 @Composable
