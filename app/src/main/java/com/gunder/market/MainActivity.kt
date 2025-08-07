@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyRow
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.gunder.market.component.MainBannerVertical
 import com.gunder.market.component.MainBottomCategory
 import com.gunder.market.component.MainCardCategory
 import com.gunder.market.component.MainImageCategory
@@ -26,6 +28,7 @@ import com.gunder.market.component.MainTopCategory
 import com.gunder.market.component.TopMenu
 import com.gunder.market.model.dummyListBanner
 import com.gunder.market.model.dummyListBottomCategory
+import com.gunder.market.model.dummyListCardForYou
 import com.gunder.market.model.dummyListTopCategory
 import com.gunder.market.model.dummyListTopMenu
 import com.gunder.market.ui.theme.MarketTheme
@@ -59,6 +62,7 @@ fun MarketApp(modifier: Modifier = Modifier) {
         CardCategory()
         BottomCategory()
         MainImageCategory()
+        MainCardBannerVertical()
     }
 
 }
@@ -92,6 +96,23 @@ fun CardCategory(modifier: Modifier = Modifier) {
             MainCardCategory(listBanner = it)
         }
     }
+}
+
+@Composable
+fun MainCardBannerVertical(modifier: Modifier = Modifier) {
+    LazyRow(
+        contentPadding = PaddingValues(start = 16.dp),
+    ) {
+        items(dummyListCardForYou){
+            MainBannerVertical(listBanner = it)
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun MainCardBannerVerticalPreview() {
+    MainCardBannerVertical()
 }
 
 
